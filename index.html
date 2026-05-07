@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Hand Gesture Counter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-left">
+        <div class="logo">✋ GestureAI</div>
+        <span class="version-badge">v1.0</span>
+      </div>
+      <div class="header-right">
+        <div class="status-indicator" id="statusIndicator">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Camera Off</span>
+        </div>
+        <button id="startBtn" onclick="toggleCamera()">▶ Start Camera</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- LEFT: Camera Feed -->
+      <section class="camera-section">
+        <div class="cam-wrapper" id="camWrapper">
+          <video id="videoEl" autoplay playsinline muted></video>
+          <canvas id="canvasEl"></canvas>
+          <div class="cam-overlay" id="camOverlay">
+            <div class="overlay-icon">📷</div>
+            <p>Click "Start Camera" to begin</p>
+          </div>
+        </div>
+
+        <!-- Finger indicators below camera -->
+        <div class="finger-bar">
+          <div class="finger-item" id="f0">
+            <div class="finger-icon">👍</div>
+            <div class="finger-name">Thumb</div>
+          </div>
+          <div class="finger-item" id="f1">
+            <div class="finger-icon">☝️</div>
+            <div class="finger-name">Index</div>
+          </div>
+          <div class="finger-item" id="f2">
+            <div class="finger-icon">✌️</div>
+            <div class="finger-name">Middle</div>
+          </div>
+          <div class="finger-item" id="f3">
+            <div class="finger-icon">🤟</div>
+            <div class="finger-name">Ring</div>
+          </div>
+          <div class="finger-item" id="f4">
+            <div class="finger-icon">🖐️</div>
+            <div class="finger-name">Pinky</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Dashboard -->
+      <section class="dashboard">
+
+        <!-- Big Count -->
+        <div class="count-card">
+          <div class="count-label">FINGERS DETECTED</div>
+          <div class="count-number" id="bigCount">—</div>
+          <div class="gesture-name" id="gestureName">Start camera to detect gestures</div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="statMax">—</div>
+            <div class="stat-lbl">Max Count</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statChanges">0</div>
+            <div class="stat-lbl">Gesture Changes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statHands">0</div>
+            <div class="stat-lbl">Hands in Frame</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statFPS">0</div>
+            <div class="stat-lbl">FPS</div>
+          </div>
+        </div>
+
+        <!-- History Chart -->
+        <div class="history-card">
+          <div class="card-title">📊 Gesture History (Last 30 readings)</div>
+          <div class="chart-area">
+            <div class="y-labels">
+              <span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span>
+            </div>
+            <div class="bars-container" id="barsContainer"></div>
+          </div>
+        </div>
+
+        <!-- Gesture Guide -->
+        <div class="guide-card">
+          <div class="card-title">🤚 Gesture Reference</div>
+          <div class="gesture-grid">
+            <div class="gesture-ref" data-count="0">✊ <span>0 = Fist</span></div>
+            <div class="gesture-ref" data-count="1">☝️ <span>1 = One</span></div>
+            <div class="gesture-ref" data-count="2">✌️ <span>2 = Peace</span></div>
+            <div class="gesture-ref" data-count="3">🤟 <span>3 = Three</span></div>
+            <div class="gesture-ref" data-count="4">🖖 <span>4 = Four</span></div>
+            <div class="gesture-ref" data-count="5">🖐️ <span>5 = Open</span></div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- BOTTOM LOG -->
+    <div class="log-bar">
+      <span class="log-title">📋 Live Log:</span>
+      <span id="logText">Waiting for camera...</span>
+    </div>
+
+  </div>
+
+  <!-- MediaPipe CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
